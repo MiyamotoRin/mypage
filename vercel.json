@@ -4,9 +4,7 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "installCommand": null,
-  "functions": { "model/**/*.js": {} },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/model/$1" },
     { "source": "/", "destination": "/view/pages/top/index.html" },
     { "source": "/profile", "destination": "/view/pages/profile/index.html" },
     { "source": "/works", "destination": "/view/pages/works/index.html" },

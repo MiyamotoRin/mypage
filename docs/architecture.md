@@ -4,7 +4,11 @@ MVCパターンをベースにしたディレクトリ構成。
 
 ```
 mypage/
-├── model/                        # Model: データアクセス層 (Vercel Serverless Functions)
+├── api/                          # Vercelが自動検出する関数エントリーポイント
+│   ├── config.js                 #   model/config.js に処理を委譲
+│   └── notion/query.js           #   model/notion/query.js に処理を委譲
+│
+├── model/                        # Model: データアクセス層（APIハンドラーの実装）
 │   ├── config.js                 #   Notionプロパティ設定を返すエンドポイント
 │   └── notion/
 │       └── query.js              #   Notionデータベースクエリのプロキシ
@@ -46,7 +50,12 @@ mypage/
 | `/works/*` | `view/pages/works/*` |
 | `/timeline` | `view/pages/timeline/index.html` |
 | `/read-books` | `view/pages/read-books/index.html` |
-| `/api/*` | `model/*` (Serverless Functions) |
+| `/api/config` | `api/config.js` → `model/config.js` |
+| `/api/notion/query` | `api/notion/query.js` → `model/notion/query.js` |
+
+Vercelは `api/` 内のエントリーポイントをNode.js関数として自動検出する。
+APIは `rewrites` を介さず直接アクセスし、処理の実装は `model/` に保持する。
+関数の設定を上書きしないため、`vercel.json` の `functions` 指定は不要。
 
 ローカル開発時は `server.js` が同じルーティングを再現する。
 
