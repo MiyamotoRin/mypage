@@ -12,7 +12,6 @@ function renderSharedHeader() {
             <li><a href="/" class="nav-link">Top</a></li>
             <li><a href="/profile" class="nav-link">Profile</a></li>
             <li><a href="/works" class="nav-link">Works</a></li>
-            <li><a href="/timeline" class="nav-link">Timeline</a></li>
           </ul>
         </div>
       </div>

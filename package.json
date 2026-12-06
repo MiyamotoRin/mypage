@@ -1,7 +1,7 @@
 {
   "name": "mypage",
   "version": "1.0.0",
-  "description": "Portfolio with Notion author timeline",
+  "description": "Portfolio",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
